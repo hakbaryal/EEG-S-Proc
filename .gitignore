@@ -1,0 +1,30 @@
+# MATLAB autosave and backup files
+*.asv
+*.m~
+*.mlapp~
+*.autosave
+
+# MATLAB compiled / generated files
+*.mex*
+*.p
+slprj/
+codegen/
+resources/project/
+
+# Packaged apps and compiler output
+*.mlappinstall
+*_installer/
+for_redistribution/
+for_testing/
+
+# Results exported by the app (keep them out of the repository)
+*.xls
+*.xlsx
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/

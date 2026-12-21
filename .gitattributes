@@ -1,0 +1,12 @@
+# MATLAB binary formats: never merge or diff as text
+*.mlapp binary
+*.mat binary
+*.mlx binary
+*.fig binary
+*.png binary
+*.jpg binary
+
+# Text files: consistent line endings
+*.m text eol=lf
+*.md text eol=lf
+*.py text eol=lf

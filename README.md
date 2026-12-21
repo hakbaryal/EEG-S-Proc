@@ -1,6 +1,109 @@
 # EEG-S-Proc
 
-EEG-S-Proc is an open-source software created via MATLAB r2016b application designer. The SW is used to compare the EEG synchronizations of different groups.
-You can trim the EEG records and filter them with a bandpass filter and stationary wavelet transforms.
-You can observe the phase synchronization results in the scull map and the global area synchronization results in the graphs.
-Finally, you can compare the results in the statistics section of the program.
+EEG-S-Proc is an open-source MATLAB App Designer application for comparing
+**EEG phase synchronization between groups of subjects**. It was developed as
+part of a master's thesis.
+
+With EEG-S-Proc you can:
+
+- **Load** EEG records for several groups and trim them to a time window
+- **Filter** them with a Butterworth band-pass filter and stationary wavelet
+  transform (SWT) denoising (soft or hard thresholding, removable detail levels)
+- **Analyze synchronization**: phase synchronization between channels and
+  between scalp regions, shown on a scalp map, plus global synchronization graphs
+- **Compare groups statistically**: normality tests (Lilliefors,
+  Shapiro-Wilk / Shapiro-Francia), Levene's test, one-way ANOVA with Tukey or
+  Games-Howell post-hoc tests, Kruskal-Wallis with Dunn-Bonferroni, and the
+  Wilcoxon rank-sum test
+- **Export** filtered records and results
+
+## Requirements
+
+- MATLAB R2016b or later (the app was built with R2016b)
+- Signal Processing Toolbox (`butter`, `freqz`, `hilbert`)
+- Wavelet Toolbox (`swt`, `iswt`, `wthresh`)
+- Statistics and Machine Learning Toolbox (`anova1`, `multcompare`,
+  `kruskalwallis`, `ranksum`, …)
+- Excel export uses `xlswrite`, which writes real `.xls` files only on Windows
+  with Microsoft Excel installed
+
+## Getting started
+
+```matlab
+% from the repository folder
+run_EEG_S_Proc
+```
+
+The launcher adds `app/` and `app/icons/` to the MATLAB path and starts the app.
+To edit the app, open `app/App1_v0.mlapp` in App Designer.
+
+To try it with the bundled sample data, click **Browse**, select
+`data/sample`, then click **Load**.
+
+## Input data format
+
+Choose one root folder that holds **one subfolder per group**. Each group
+folder holds **one `.mat` file per subject**:
+
+```
+my_study/
+├── GroupA/
+│   ├── subject_01.mat
+│   └── subject_02.mat
+└── GroupB/
+    ├── subject_01.mat
+    └── subject_02.mat
+```
+
+Rules the app checks when loading:
+
+- every group has the **same number of subjects**
+- every record has the **same channels** and the **same sampling rate**
+- the root and group folders contain only these folders and files (see
+  [Known issues](docs/KNOWN_ISSUES.md) about hidden files)
+
+Each `.mat` file contains a struct named `nkdata`:
+
+| Field | Description |
+|---|---|
+| `eeg` | channels × samples matrix |
+| `sampHz` | sampling rate in Hz |
+| `nchannels` | number of channels |
+| `ch_names` | channel names, one row per channel (char matrix) |
+| `multiplier`, `binsuV`, `num_dpoints`, `ms_per_sample`, `bsweep`, `start_time` | recording metadata |
+
+The bundled samples (`data/sample/AD`, `data/sample/C`) each hold one
+17-channel bipolar-montage record sampled at 500 Hz.
+
+## Repository layout
+
+```
+├── run_EEG_S_Proc.m          launcher
+├── app/
+│   ├── App1_v0.mlapp         the App Designer app (source of truth)
+│   └── icons/                button icons used by the app
+├── data/sample/              example records, one subfolder per group
+├── docs/
+│   ├── KNOWN_ISSUES.md       known limitations and planned fixes
+│   └── source/App1_v0.m      read-only export of the app's code
+└── tools/
+    └── export_mlapp_source.py
+```
+
+`.mlapp` files are binary, so GitHub cannot show or diff them. After you
+change the app in App Designer, refresh the readable copy:
+
+```bash
+python3 tools/export_mlapp_source.py app/App1_v0.mlapp docs/source/App1_v0.m
+```
+
+## Third-party code
+
+EEG-S-Proc includes statistics functions written by other authors and
+published on MATLAB Central File Exchange. See
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## License
+
+[MIT](LICENSE), except for the third-party code listed above, which stays
+under its authors' terms.
