@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: >-
+  If you use EEG-S-Proc in your research, please cite the master's thesis
+  it was developed for (see preferred-citation below).
+title: EEG-S-Proc
+abstract: >-
+  MATLAB App Designer application for comparing EEG phase synchronization
+  between groups of subjects: band-pass and stationary wavelet filtering,
+  local and global synchronization analysis, and statistical group comparison.
+type: software
+authors:
+  - family-names: Yalçınöz
+    given-names: Hakan Barış
+repository-code: "https://github.com/hakbaryal/EEG-S-Proc"
+license: MIT
+keywords:
+  - EEG
+  - phase synchronization
+  - dementia
+  - Alzheimer's disease
+  - vascular dementia
+  - MATLAB
+preferred-citation:
+  type: thesis
+  thesis-type: "Master's thesis"
+  title: "Alzheimer ve Vasküler Demans Hastalarının EEG Kayıtlarının Senkronizasyon Analizi ile İncelenmesi"
+  authors:
+    - family-names: Yalçınöz
+      given-names: Hakan Barış
+  year: 2020
+  institution:
+    name: "Mersin Üniversitesi, Fen Bilimleri Enstitüsü"
+    city: Mersin
+    country: TR
+  languages:
+    - tr
+  notes: "Supervisor: Evren Değirmenci"

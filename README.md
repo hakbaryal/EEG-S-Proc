@@ -1,8 +1,11 @@
 # EEG-S-Proc
 
 EEG-S-Proc is an open-source MATLAB App Designer application for comparing
-**EEG phase synchronization between groups of subjects**. It was developed as
-part of a master's thesis.
+**EEG phase synchronization between groups of subjects**. It was developed for
+the master's thesis *Alzheimer ve Vasküler Demans Hastalarının EEG Kayıtlarının
+Senkronizasyon Analizi ile İncelenmesi* (Investigation of EEG Recordings of
+Alzheimer's and Vascular Dementia Patients by Synchronization Analysis),
+Mersin University, 2020. See [Citation](#citation).
 
 With EEG-S-Proc you can:
 
@@ -131,6 +134,32 @@ change the app in App Designer, refresh the readable copy:
 ```bash
 python3 tools/export_mlapp_source.py app/App1_v0.mlapp docs/source/App1_v0.m
 ```
+
+## Citation
+
+If you use EEG-S-Proc in your research, please cite the thesis it was
+developed for:
+
+> Yalçınöz, H. B. (2020). *Alzheimer ve Vasküler Demans Hastalarının EEG
+> Kayıtlarının Senkronizasyon Analizi ile İncelenmesi* [Master's thesis,
+> Mersin Üniversitesi, Fen Bilimleri Enstitüsü]. Supervisor: Evren Değirmenci.
+
+BibTeX:
+
+```bibtex
+@mastersthesis{yalcinoz2020eegsproc,
+  author = {Yal{\c{c}}{\i}n{\"o}z, Hakan Bar{\i}{\c{s}}},
+  title  = {Alzheimer ve Vask{\"u}ler Demans Hastalar{\i}n{\i}n {EEG} Kay{\i}tlar{\i}n{\i}n
+            Senkronizasyon Analizi ile {\.I}ncelenmesi},
+  school = {Mersin {\"U}niversitesi, Fen Bilimleri Enstit{\"u}s{\"u}},
+  address = {Mersin, Turkey},
+  year   = {2020},
+  note   = {Supervisor: Evren De{\u{g}}irmenci. Software: https://github.com/hakbaryal/EEG-S-Proc}
+}
+```
+
+The same information is in [`CITATION.cff`](CITATION.cff), so GitHub shows a
+**Cite this repository** button on the repository page.
 
 ## Third-party code
 
