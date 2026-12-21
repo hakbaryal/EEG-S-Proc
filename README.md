@@ -1,8 +1,9 @@
 # EEG-S-Proc
 
 EEG-S-Proc is an open-source MATLAB App Designer application for comparing
-**EEG phase synchronization between groups of subjects**. It was developed as
-part of a master's thesis.
+**EEG phase synchronization between groups of subjects**. It was developed for
+the master's thesis *Alzheimer ve Vasküler Demans Hastalarının EEG Kayıtlarının Senkronizasyon Analiziyle İncelenmesi*
+(*Investigation of Alzheimer and Vascular Dementia Patient's EEG Records Using by Synchronization Analysis*), Mersin University, 2020. See [Citation](#citation).
 
 With EEG-S-Proc you can:
 
@@ -131,6 +132,39 @@ change the app in App Designer, refresh the readable copy:
 ```bash
 python3 tools/export_mlapp_source.py app/App1_v0.mlapp docs/source/App1_v0.m
 ```
+
+## Citation
+
+If you use EEG-S-Proc in your research, please cite the thesis it was
+developed for:
+
+> Yalçınöz, H. B. (2020). *Alzheimer ve Vasküler Demans Hastalarının EEG Kayıtlarının Senkronizasyon Analiziyle İncelenmesi*
+> [Investigation of Alzheimer and Vascular Dementia Patient's EEG Records Using by Synchronization Analysis] (YÖK Thesis No. 648672) [Master's thesis, Mersin Üniversitesi,
+> Fen Bilimleri Enstitüsü, Elektrik-Elektronik Mühendisliği Ana Bilim Dalı].
+> Supervisor: Dr. Öğr. Üyesi Evren Değirmenci.
+> [Full text (YÖK Ulusal Tez Merkezi)](https://tez.yok.gov.tr/UlusalTezMerkezi/TezGoster?key=fl0Kw4p1rmMDotyKRdYv1HLMtwGBiHOfyoCv99ep4vOyI42G-qCh_ppSlzKk4Hfw)
+
+BibTeX:
+
+```bibtex
+@mastersthesis{yalcinoz2020eegsproc,
+  author  = {Yal{\c{c}}{\i}n{\"o}z, Hakan Bar{\i}{\c{s}}},
+  title   = {Alzheimer ve Vask{\"u}ler Demans Hastalar{\i}n{\i}n {EEG} Kay{\i}tlar{\i}n{\i}n
+             Senkronizasyon Analiziyle {\.I}ncelenmesi},
+  school  = {Mersin {\"U}niversitesi, Fen Bilimleri Enstit{\"u}s{\"u},
+             Elektrik-Elektronik M{\"u}hendisli{\u{g}}i Ana Bilim Dal{\i}},
+  address = {Mersin, Turkey},
+  year    = {2020},
+  type    = {Master's thesis},
+  number  = {648672},
+  url     = {https://tez.yok.gov.tr/UlusalTezMerkezi/TezGoster?key=fl0Kw4p1rmMDotyKRdYv1HLMtwGBiHOfyoCv99ep4vOyI42G-qCh_ppSlzKk4Hfw},
+  note    = {Y{\"O}K Ulusal Tez Merkezi thesis no. 648672. Supervisor: Evren De{\u{g}}irmenci.
+             Software: https://github.com/hakbaryal/EEG-S-Proc}
+}
+```
+
+The same information is in [`CITATION.cff`](CITATION.cff), so GitHub shows a
+**Cite this repository** button on the repository page.
 
 ## Third-party code
 
