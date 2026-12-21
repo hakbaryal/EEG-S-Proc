@@ -17,6 +17,13 @@ resources/project/
 for_redistribution/
 for_testing/
 
+# EEG recordings: never commit patient data
+data/
+*.set
+*.fdt
+*.edf
+*.eeg
+
 # Results exported by the app (keep them out of the repository)
 *.xls
 *.xlsx

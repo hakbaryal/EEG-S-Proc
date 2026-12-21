@@ -40,8 +40,8 @@ open `app/App1_v0.mlapp` in App Designer and run it from there.
 The button icons must stay in the same folder as `App1_v0.mlapp`: the app
 loads them by file name and stops with an error if one is missing.
 
-To try it with the bundled sample data, click **Browse**, select
-`data/sample`, then click **Load**.
+To try it, create the sample data first (see [Sample data](#sample-data)),
+then click **Browse**, select `data/sample` and click **Load**.
 
 ## Input data format
 
@@ -75,19 +75,39 @@ Each `.mat` file contains a struct named `nkdata`:
 | `ch_names` | channel names, one row per channel (char matrix) |
 | `multiplier`, `binsuV`, `num_dpoints`, `ms_per_sample`, `bsweep`, `start_time` | recording metadata |
 
-### Sample data
+## Sample data
 
-`data/sample` holds two anonymized example records, one per group:
+The repository contains no EEG recordings. To try the app, use the open
+dataset **OpenNeuro ds004504**: resting-state, eyes-closed EEG of 36
+Alzheimer's disease patients, 23 frontotemporal dementia patients and 29
+healthy controls (19 electrodes, 500 Hz), released under the
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/) license.
 
-| Folder | Group | Record |
-|---|---|---|
-| `AD/AD_01.mat` | Alzheimer's dementia | 17 channels, 500 Hz, about 10.5 minutes |
-| `C/C_01.mat` | Healthy control | 17 channels, 500 Hz, about 11 minutes |
+1. Download the dataset from <https://openneuro.org/datasets/ds004504>
+   (the web page's download button, or the OpenNeuro command-line tool).
+2. In MATLAB, from the repository folder, run:
 
-Both use a 16-channel longitudinal bipolar montage (Fp1-F7 … T6-O2) plus one
-extra channel (`X1`). The records contain no names, IDs, birth dates or
-recording dates. They are meant only for trying the app; one subject per group
-is too few for meaningful statistics.
+   ```matlab
+   addpath tools
+   make_sample_from_ds004504('path/to/ds004504')   % 3 subjects per group, first 300 s
+   ```
+
+   This writes `data/sample/AD/AD_01.mat …` (Alzheimer's disease) and
+   `data/sample/C/C_01.mat …` (healthy controls) in the app's `nkdata` format.
+   It converts the recordings to the 16-channel longitudinal bipolar montage
+   (Fp1-F7 … T6-O2) the app's region analysis expects, plus Cz-Pz as
+   channel 17. Optional arguments set the output folder, the number of
+   subjects per group and the length kept.
+
+If you publish results based on these data, cite the dataset:
+
+> Miltiadous, A. et al. (2023). A Dataset of Scalp EEG Recordings of
+> Alzheimer's Disease, Frontotemporal Dementia and Healthy Subjects from
+> Routine EEG. *Data*, 8(6), 95. https://doi.org/10.3390/data8060095
+> Dataset: https://doi.org/10.18112/openneuro.ds004504.v1.0.2
+
+The generated files are ignored by Git (see `.gitignore`), so recordings are
+never committed by accident.
 
 ## Repository layout
 
@@ -96,11 +116,12 @@ is too few for meaningful statistics.
 ├── app/
 │   ├── App1_v0.mlapp         the App Designer app (source of truth)
 │   └── *.png                 the 13 button icons the app loads
-├── data/sample/              example records, one subfolder per group
+├── data/                     sample data you generate (not committed)
 ├── docs/
 │   ├── KNOWN_ISSUES.md       known limitations and planned fixes
 │   └── source/App1_v0.m      read-only export of the app's code
 └── tools/
+    ├── make_sample_from_ds004504.m   builds sample data from OpenNeuro ds004504
     └── export_mlapp_source.py
 ```
 
