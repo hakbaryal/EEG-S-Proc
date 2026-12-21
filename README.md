@@ -34,8 +34,11 @@ With EEG-S-Proc you can:
 run_EEG_S_Proc
 ```
 
-The launcher adds `app/` and `app/icons/` to the MATLAB path and starts the app.
-To edit the app, open `app/App1_v0.mlapp` in App Designer.
+The launcher adds `app/` to the MATLAB path and starts the app. You can also
+open `app/App1_v0.mlapp` in App Designer and run it from there.
+
+The button icons must stay in the same folder as `App1_v0.mlapp`: the app
+loads them by file name and stops with an error if one is missing.
 
 To try it with the bundled sample data, click **Browse**, select
 `data/sample`, then click **Load**.
@@ -92,7 +95,7 @@ is too few for meaningful statistics.
 ├── run_EEG_S_Proc.m          launcher
 ├── app/
 │   ├── App1_v0.mlapp         the App Designer app (source of truth)
-│   └── icons/                button icons used by the app
+│   └── *.png                 the 13 button icons the app loads
 ├── data/sample/              example records, one subfolder per group
 ├── docs/
 │   ├── KNOWN_ISSUES.md       known limitations and planned fixes

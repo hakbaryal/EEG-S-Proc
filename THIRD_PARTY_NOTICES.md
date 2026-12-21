@@ -15,7 +15,7 @@ license before you redistribute them.
 
 ## Icons
 
-The button icons in `app/icons/` were collected from free icon websites.
+The button icons in `app/` (the `.png` files) were collected from free icon websites.
 Their original sources and licenses are not recorded yet. Before a public
 release, record each icon's source and license here, or replace the icons
 with ones under a known open license.
