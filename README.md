@@ -72,8 +72,19 @@ Each `.mat` file contains a struct named `nkdata`:
 | `ch_names` | channel names, one row per channel (char matrix) |
 | `multiplier`, `binsuV`, `num_dpoints`, `ms_per_sample`, `bsweep`, `start_time` | recording metadata |
 
-The bundled samples (`data/sample/AD`, `data/sample/C`) each hold one
-17-channel bipolar-montage record sampled at 500 Hz.
+### Sample data
+
+`data/sample` holds two anonymized example records, one per group:
+
+| Folder | Group | Record |
+|---|---|---|
+| `AD/AD_01.mat` | Alzheimer's dementia | 17 channels, 500 Hz, about 10.5 minutes |
+| `C/C_01.mat` | Healthy control | 17 channels, 500 Hz, about 11 minutes |
+
+Both use a 16-channel longitudinal bipolar montage (Fp1-F7 … T6-O2) plus one
+extra channel (`X1`). The records contain no names, IDs, birth dates or
+recording dates. They are meant only for trying the app; one subject per group
+is too few for meaningful statistics.
 
 ## Repository layout
 
